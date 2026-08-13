@@ -1,0 +1,28 @@
+# Personal / not-for-reuse material — kept on disk, excluded from version control
+CLAUDE.local.md
+CCAF_Certification_Portable_Context.md
+MY_LOGISTICS.md
+
+# Generated practice exam content — LLM output from /generate-practice-exam,
+# not maintainer-authored study material. Everyone generates their own forms
+# locally and takes them there; nothing pre-built ships via git. The how-to
+# guide is instructional (not generated), so it stays tracked.
+practice_exams/*
+!practice_exams/PRACTICE_EXAM_HOW_TO_RUN.md
+
+# Secrets
+.env
+*.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+**/.venv/
+
+# Node
+node_modules/
+
+# OS cruft
+.DS_Store
+Thumbs.db
