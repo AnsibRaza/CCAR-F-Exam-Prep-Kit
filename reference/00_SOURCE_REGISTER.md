@@ -2,7 +2,7 @@
 
 Honest accounting of what has been verified against official sources and what has not. Update this whenever material is added.
 
-**Last updated**: 2026-08-12 (seventh pass — full-project audit; all five domains re-verified, minor currency gaps patched. Claude Code shipped v2.1.225/227/228 since the sixth pass — re-diff CLI/permission-mode claims again before exam day per item 10 below.)
+**Last updated**: 2026-08-13 (eighth pass — D3-only currency re-check via `/update-sources D3`. All five D3 live-doc sources re-fetched; both D3 conflicts (items 3 and 4) still stand; one wording drift and three additions patched into `../domains/D3_CLAUDE_CODE_CONFIG.md`; item 13's auto-mode rollout confirmed for **2026-08-14**. D1/D2/D4/D5 not re-checked this pass.)
 
 ---
 
@@ -127,9 +127,10 @@ These were written in the project's first iteration against an **incorrect** und
    - **Exam guide, TS 3.2**: *"Configuring `allowed-tools` in skill frontmatter to **restrict tool access** during skill execution (e.g., limiting to file write operations to prevent destructive actions)."*
    - **Current docs**: `allowed-tools` **pre-approves** tools so Claude can use them without prompting. *"It does not restrict which tools are available: every tool remains callable."* The field that removes tools is **`disallowed-tools`**.
    - **Exam strategy**: `allowed-tools` is the guide's intended answer for "which field constrains a skill's tools." The guide's appendix lists only `context: fork`, `allowed-tools`, and `argument-hint`, so `disallowed-tools` is unlikely to appear as a correct option. Detail in `../domains/D3_CLAUDE_CODE_CONFIG.md` §3.2.
+   - **Re-checked 2026-08-13 — unchanged.** The docs still say verbatim: *"It does not restrict which tools are available: every tool remains callable."*
    - Verified at https://code.claude.com/docs/en/skills
 
-4. **Custom commands have merged into skills.** `.claude/commands/deploy.md` and `.claude/skills/deploy/SKILL.md` both produce `/deploy`; `.claude/commands/` keeps working and supports the same frontmatter; **skills take precedence on a name clash**; docs now recommend skills. The exam guide treats them as separate mechanisms, and Sample Question 4's answer (`.claude/commands/` for a shared `/review`) remains correct. Verified at https://code.claude.com/docs/en/skills
+4. **Custom commands have merged into skills.** `.claude/commands/deploy.md` and `.claude/skills/deploy/SKILL.md` both produce `/deploy`; `.claude/commands/` keeps working; **skills take precedence on a name clash**. The exam guide treats them as separate mechanisms, and Sample Question 4's answer (`.claude/commands/` for a shared `/review`) remains correct. **Re-checked 2026-08-13 — the conflict stands, but the docs' framing drifted**: the page no longer says commands "support the same frontmatter" or that skills are "recommended," instead presenting skills as *additive* (supporting-file directory, invocation-control frontmatter, automatic loading). No effect on the exam answer. Verified at https://code.claude.com/docs/en/skills
 
 5. **Skill precedence is enterprise > personal > project** — a *personal* skill overrides a *project* skill of the same name. This is the opposite of the "more specific wins" intuition and the opposite of how CLAUDE.md layering reads. Verified at https://code.claude.com/docs/en/skills
 
@@ -147,4 +148,4 @@ These were written in the project's first iteration against an **incorrect** und
 
 12. **Edit-tool fallback: Read+Write vs. add-context/replace_all.** The exam guide (blueprint line 190) says: *"When Edit fails on non-unique matches → Read + Write fallback."* Current Claude Code tool documentation instead instructs Claude to supply more surrounding context to make `old_string` unique, or set `replace_all: true` — Read+Write isn't the documented current mechanism. **Answer per the guide (Read + Write) on the exam.** Detail in `../domains/D2_TOOL_DESIGN_AND_MCP.md` §2.5.
 
-13. **Auto mode default rollout (post-dates the guide).** `auto` becomes the default permission mode for new sessions on Pro/Max/Team plans starting **August 14, 2026** — after the July 2026 exam guide was written. Also, as of v2.1.200, `default` mode is UI-labeled **"Manual"** (accepted as a config/flag alias). Neither is in the guide; low risk of appearing on the exam, but don't be thrown by a "Manual" mode reference. Verified at https://code.claude.com/docs/en/permission-modes.
+13. **Auto mode default rollout (post-dates the guide).** `auto` becomes the default permission mode for new sessions on Pro/Max/Team plans starting **August 14, 2026** — after the July 2026 exam guide was written. Also, as of v2.1.200, `default` mode is UI-labeled **"Manual"**, though its **config value remains `default`** (what hooks and SDK integrations use), with `manual` accepted as an alias. Neither is in the guide; low risk of appearing on the exam, but don't be thrown by a "Manual" mode reference. **Re-checked 2026-08-13 — both confirmed live; the auto-mode switch takes effect tomorrow, so your own sessions will start in `auto` from 2026-08-14.** Verified at https://code.claude.com/docs/en/permission-modes.

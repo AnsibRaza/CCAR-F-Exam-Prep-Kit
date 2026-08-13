@@ -131,6 +131,7 @@ The `archive/` files are the project's first iteration, written before the real 
 | `/take-exam` | `[exam name or form letter]` | Run a generated form as an interactive proctored test |
 | `/commit` | `[message]` | Stage, run pre-commit checks (secrets, gitignored personal files, unsourced claims, file-map sync), and commit |
 | `/push` | `[branch]` | Run pre-push safety checks and push to the current or specified branch |
+| `/update-sources` | `[scope]` | Re-fetch authoritative sources (`all`, `blueprint`, `D1`–`D5`, or a URL/name fragment) and refresh study material for anything that's drifted since the retrieval date on file |
 
 ---
 

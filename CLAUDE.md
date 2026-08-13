@@ -166,6 +166,7 @@ Say so plainly, point at the doc page that would settle it, and offer to fetch i
 | `.claude/commands/take-exam.md` | Slash command `/take-exam [exam name or form letter]` — starts an interactive proctored run of a generated form; run bare to pick from a discovered list (via AskUserQuestion) instead of remembering filenames. Scripted equivalent of the manual prompt in `practice_exams/PRACTICE_EXAM_HOW_TO_RUN.md`. |
 | `.claude/commands/commit.md` | Slash command `/commit [message]` — stages, runs pre-commit checks (secrets, gitignored personal files, unsourced claims, file map sync), and commits with a Conventional-Commits-style message |
 | `.claude/commands/push.md` | Slash command `/push [branch]` — runs pre-push checks (clean tree, no secrets, no personal files, not diverged from remote) and pushes to the current or specified branch. Never force-pushes without explicit in-conversation request. |
+| `.claude/commands/update-sources.md` | Slash command `/update-sources [scope]` — re-fetches authoritative sources (`all`, `blueprint`, `D1`–`D5`, or a URL/name fragment), diffs against domain files and `reference/00_SOURCE_REGISTER.md`, updates changed/new facts with fresh `[Verified: url]` dates, logs new discrepancies, and reports a change log. Edits files only; does not commit. |
 
 ## Pre-exam checklist
 
@@ -180,5 +181,5 @@ Say so plainly, point at the doc page that would settle it, and offer to fetch i
 
 ---
 
-**Last updated**: 2026-08-13 (moved root content files into `reference/`, `domains/`, and `archive/` subdirectories; File map and all cross-references updated to match; `README.md`, `CLAUDE.md`, `.gitignore`, and `.claude/` stay at project root)
+**Last updated**: 2026-08-13 (added `/update-sources` slash command for re-checking authoritative sources and refreshing study material for drift; File map updated to match)
 **Blueprint version tracked**: Exam Guide v1.0, effective July 2026

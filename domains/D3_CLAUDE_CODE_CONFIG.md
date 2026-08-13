@@ -1,14 +1,14 @@
 # Domain 3 — Claude Code Configuration & Workflows (20%)
 
-> **Sources** *(all retrieved 2026-08-10)*
-> - Official CCAR-F Exam Guide v1.0, July 2026. [PDF](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf)
-> - How Claude remembers your project (CLAUDE.md, rules, memory) — https://code.claude.com/docs/en/memory
-> - Extend Claude with skills — https://code.claude.com/docs/en/skills *(note: `/docs/en/slash-commands` now redirects here)*
-> - Choose a permission mode — https://code.claude.com/docs/en/permission-modes
-> - CLI reference — https://code.claude.com/docs/en/cli-reference
-> - Claude Code subagents — https://code.claude.com/docs/en/sub-agents
+> **Sources**
+> - Official CCAR-F Exam Guide v1.0, July 2026 *(retrieved 2026-08-10)*. [PDF](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf)
+> - How Claude remembers your project (CLAUDE.md, rules, memory) — https://code.claude.com/docs/en/memory *(re-verified 2026-08-13)*
+> - Extend Claude with skills — https://code.claude.com/docs/en/skills *(re-verified 2026-08-13; `/docs/en/slash-commands` still redirects here)*
+> - Choose a permission mode — https://code.claude.com/docs/en/permission-modes *(re-verified 2026-08-13)*
+> - CLI reference — https://code.claude.com/docs/en/cli-reference *(re-verified 2026-08-13)*
+> - Claude Code subagents — https://code.claude.com/docs/en/sub-agents *(re-verified 2026-08-13)*
 >
-> **Coverage**: complete. All previous `[Needs verification]` markers resolved. **Two exam-guide-vs-docs conflicts found — see the boxed warnings in 3.2.**
+> **Coverage**: complete. All previous `[Needs verification]` markers resolved. **Two exam-guide-vs-docs conflicts found — see the boxed warnings in 3.2.** Both conflicts were re-checked on 2026-08-13 and **still stand**.
 
 Roughly 12 of 60 items.
 
@@ -34,6 +34,8 @@ The exam guide names three levels (user, project, directory). The live docs give
 > **User-level settings apply only to that user — instructions in `~/.claude/CLAUDE.md` are NOT shared with teammates via version control.**
 
 The guide names the diagnostic scenario explicitly: *"a new team member not receiving instructions because they're in user-level rather than project-level configuration."* **If a question describes inconsistent behaviour across a team, check the scope first.**
+
+`[Verified: memory doc, 2026-08-13]` For diagnosing this in practice, the docs name three tools, in escalating detail: `/context` (which memory files actually loaded), `/memory` (list and open them), and the **`InstructionsLoaded` hook**, which logs exactly which instruction files loaded, when, and why — useful for path-scoped rules and lazily-loaded subdirectory files. The hook isn't in the exam guide; `/memory` remains the answer there (see below).
 
 ### How loading actually works
 
@@ -97,11 +99,13 @@ Direct tie to Domain 1 TS 1.4/1.5.
 
 ### ⚠️ Conflict 1: commands have merged into skills
 
-`[Verified: skills doc]` The docs now state:
+`[Verified: skills doc, 2026-08-13]` The docs state:
 
-> **"Custom commands have been merged into skills."** A file at `.claude/commands/deploy.md` and a skill at `.claude/skills/deploy/SKILL.md` both create `/deploy` and work the same way. Existing `.claude/commands/` files keep working, and support the same frontmatter. **Skills are recommended.**
+> **"Custom commands have been merged into skills."** A file at `.claude/commands/deploy.md` and a skill at `.claude/skills/deploy/SKILL.md` both create `/deploy` and work the same way. *"Your existing `.claude/commands/` files keep working. Skills add optional features: a directory for supporting files, frontmatter to control whether you or Claude invokes them, and the ability for Claude to load them automatically when relevant."*
 >
 > If a skill and a command share the same name, **the skill takes precedence.**
+
+> **Wording drift (2026-08-13).** This page previously said commands "support the same frontmatter" and that "skills are recommended." Current wording drops both, framing skills as *additive* (supporting-file directories, invocation-control frontmatter, automatic loading) rather than as the recommended replacement. **The exam answer is unaffected** — `.claude/commands/` still works and is still the guide's answer.
 
 **The exam guide treats them as separate mechanisms.** Sample Question 4's answer — put a team-wide `/review` command in **`.claude/commands/`** — is still correct and still works. **Answer `.claude/commands/` on the exam.** Just don't be surprised if a real-world doc points you at skills.
 
@@ -135,6 +139,11 @@ So the guide describes `allowed-tools` as a *restriction*; the docs describe it 
 
 The exam guide's advice — create personal variants in `~/.claude/skills/` **with different names** to avoid affecting teammates — is consistent with this: same name would silently shadow the team's skill *for you*.
 
+`[Verified: skills doc, 2026-08-13]` Two further resolution rules, below the three named levels — background, not guide material:
+
+- A skill at **any** of the three levels also overrides a **bundled** skill of the same name (a project `code-review` skill replaces the built-in `/code-review`), and any of them overrides a skill **synced from your claude.ai account**.
+- Skills also load from **nested `.claude/skills/` directories below cwd**. A nested skill sharing a name with a root one doesn't shadow it — both stay available, the nested one under a directory-qualified name (`/apps/web:deploy`). Requires v2.1.203+.
+
 ### SKILL.md frontmatter — the three the guide names
 
 | Field | Effect |
@@ -164,6 +173,14 @@ The exam guide's advice — create personal variants in `~/.claude/skills/` **wi
 | `background` | With `context: fork`, `false` waits for the result (default `true`) |
 | `hooks` | Hooks scoped to this skill's lifecycle |
 | `paths` | Glob patterns limiting when the skill auto-activates |
+| `shell` | Shell for inline `` !`command` `` blocks — `bash` (default) or `powershell` |
+| `metadata` | Free-form YAML map for your own tooling; Claude Code doesn't act on it |
+| `license` | Agent Skills spec field; accepted but not acted on |
+| `compatibility` | Agent Skills spec field, ≤500 chars; accepted but not acted on |
+
+`[Verified: skills doc, 2026-08-13]` Boolean fields accept `yes`/`no`/`on`/`off`/`1`/`0` as well as `true`/`false` (v2.1.218+).
+
+> **Outside Claude Code, the accepted field list is much smaller.** claude.ai skill uploads, the Skills API, and `package_skill.py` accept only `name`, `description`, `license`, `compatibility`, `metadata`, and `allowed-tools` — **`argument-hint` and `context` are rejected with a hard error**, not ignored. Irrelevant to the exam (skill distribution isn't in the blueprint), but it explains why the guide's three fields aren't portable.
 
 ### Who can invoke a skill
 
@@ -261,7 +278,7 @@ Why the others fail:
 **Entering it**: `Shift+Tab` to cycle · prefix a single prompt with `/plan` · `claude --permission-mode plan` · set `"permissions": {"defaultMode": "plan"}` in `.claude/settings.json`
 
 **Approving** — Claude presents the plan and offers:
-- **Yes, and use auto mode** (or "Yes, auto-accept edits" when auto mode is unavailable)
+- **Yes, and use auto mode** (reads "Yes, auto-accept edits" when auto mode is unavailable; "Yes, and bypass permissions" in sessions started with bypass permissions)
 - **Yes, manually approve edits**
 - **No, keep planning**
 
@@ -273,16 +290,17 @@ Approving **exits plan mode** and switches the session to the corresponding perm
 
 | Mode | Runs without asking | Best for |
 |---|---|---|
-| `default` | Reads only | Getting started, sensitive work |
+| `default` (UI label: **Manual**) | Reads only | Getting started, sensitive work |
 | `acceptEdits` | Reads, file edits, common filesystem commands (`mkdir`, `touch`, `mv`, `cp`) | Iterating on code you're reviewing |
 | **`plan`** | Reads, plus classifier-approved commands when auto mode is available | **Exploring a codebase before changing it** |
 | `auto` | Everything, with background classifier safety checks | Long tasks, reducing prompt fatigue |
 | `dontAsk` | Only pre-approved tools | Locked-down CI and scripts |
 | `bypassPermissions` | Everything | Isolated containers and VMs only |
 
-`[Needs verification before exam day — post-dates the guide]` Two rollout changes to watch, both later than the July 2026 exam guide:
-- **`auto` becomes the default permission mode for new sessions on Pro/Max/Team plans starting August 14, 2026** — re-check current default behavior close to your exam date.
-- As of v2.1.200, `default` mode is UI-labeled **"Manual"** in the CLI status bar, `claude --help`, and IDE extensions (`manual` is accepted as a config/flag alias for `default`). If a question's options name a mode called "Manual," it refers to this mode.
+`[Verified: permission-modes doc, 2026-08-13 — but post-dates the guide]` Two rollout changes later than the July 2026 exam guide. Both confirmed present in the live docs on 2026-08-13:
+
+- **`auto` becomes the default permission mode for new sessions on Pro, Max, and Team plans starting August 14, 2026** — i.e. **tomorrow** as of this check. A default you set yourself stays in place unless you accept the one-time switch prompt, and an org-managed default is unchanged. Expect your own sessions to start in `auto` from now on; the *exam* still answers per the guide.
+- As of v2.1.200, `default` mode is UI-labeled **"Manual"** in the CLI status bar, `claude --help`, the VS Code/JetBrains extensions, and the desktop app. Its **config value is still `default`** — that's what hooks and SDK integrations use — and `manual` is accepted as an alias wherever you type the value. If a question's options name a mode called "Manual," it refers to this mode.
 
 ### When to use which
 
@@ -350,7 +368,7 @@ Plan mode for investigation, then direct execution for implementation — e.g. p
 | **`--json-schema`** | *"Get validated JSON output matching a JSON Schema after the agent completes its workflow (**print mode only**)."* Claude Code **exits with an error on an invalid schema** and accepts the `format` keyword as an annotation without client-side validation |
 | `--resume`, `-r` | Resume a specific session by ID or name, or show an interactive picker |
 | `--continue`, `-c` | Load the most recent conversation in the current directory |
-| `--permission-mode` | Start in a given mode: `default`, `acceptEdits`, `plan`, `auto`, `dontAsk`, `bypassPermissions` |
+| `--permission-mode` | Start in a given mode: `default`, `acceptEdits`, `plan`, `auto`, `dontAsk`, `bypassPermissions` — plus `manual` as an alias for `default` (v2.1.200+). Overrides `defaultMode` from settings files |
 | `--append-system-prompt` | Append text to the end of the default system prompt |
 | `--agents` | Define subagents inline as JSON for the session |
 
