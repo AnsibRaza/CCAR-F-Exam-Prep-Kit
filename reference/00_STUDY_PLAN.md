@@ -121,6 +121,6 @@ Skim the seven cross-cutting judgement patterns below. Don't cram new material. 
 | `00_OFFICIAL_EXAM_BLUEPRINT.md` | Authoritative. Domains, all task statements, 6 scenarios, 12 sample questions, scoring, policies |
 | `00_SOURCE_REGISTER.md` | What's verified and the 11 guide-vs-docs discrepancies |
 | `00_STUDY_PLAN.md` | This file |
-| `CLAUDE.md` | Project rules for Claude sessions |
-| `D1`–`D5` | Domain guides, every claim sourced |
-| `01_`–`05_` prefixed files | **Superseded** — banner-marked, written against the wrong blueprint |
+| `../CLAUDE.md` | Project rules for Claude sessions |
+| `../domains/D1`–`D5` | Domain guides, every claim sourced |
+| `../archive/` (`00_EXAM_STUDY_GUIDE_INDEX.md`, `01_`–`05_` prefixed files) | **Superseded** — banner-marked, written against the wrong blueprint |

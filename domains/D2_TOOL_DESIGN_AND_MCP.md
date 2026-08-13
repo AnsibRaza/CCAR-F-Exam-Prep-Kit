@@ -328,7 +328,7 @@ Choose **existing community MCP servers** for standard integrations (e.g. Jira).
 
 > When Edit fails due to **non-unique text matches**, use **Read + Write** as a fallback.
 
-`[Discrepancy — see 00_SOURCE_REGISTER.md #12]` This is the exam guide's own stated fallback (blueprint line 190), but current Claude Code tool documentation instead directs Claude to supply more surrounding context to make `old_string` unique, or set `replace_all: true` — not to fall back to Read+Write. **Answer per the guide (Read + Write) on the exam.**
+`[Discrepancy — see ../reference/00_SOURCE_REGISTER.md #12]` This is the exam guide's own stated fallback (blueprint line 190), but current Claude Code tool documentation instead directs Claude to supply more surrounding context to make `old_string` unique, or set `replace_all: true` — not to fall back to Read+Write. **Answer per the guide (Read + Write) on the exam.**
 
 ### Incremental exploration
 

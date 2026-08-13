@@ -10,8 +10,8 @@
 > - Parts of this file cover topics that are **explicitly out of scope** for the exam.
 > - Parts of this file are **unsourced recall**, not verified documentation.
 >
-> **Use instead**: `00_OFFICIAL_EXAM_BLUEPRINT.md` and the `D1_`–`D5_` domain guides.
-> See `00_SOURCE_REGISTER.md` for the per-file verdict.
+> **Use instead**: `../reference/00_OFFICIAL_EXAM_BLUEPRINT.md` and the `../domains/D1_`–`D5_` domain guides.
+> See `../reference/00_SOURCE_REGISTER.md` for the per-file verdict.
 
 ---
 

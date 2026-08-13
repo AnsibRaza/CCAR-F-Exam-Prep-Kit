@@ -10,8 +10,8 @@
 > - Parts of this file cover topics that are **explicitly out of scope** for the exam.
 > - Parts of this file are **unsourced recall**, not verified documentation.
 >
-> **Use instead**: `00_OFFICIAL_EXAM_BLUEPRINT.md` and the `D1_`–`D5_` domain guides.
-> See `00_SOURCE_REGISTER.md` for the per-file verdict.
+> **Use instead**: `../reference/00_OFFICIAL_EXAM_BLUEPRINT.md` and the `../domains/D1_`–`D5_` domain guides.
+> See `../reference/00_SOURCE_REGISTER.md` for the per-file verdict.
 
 ---
 
@@ -46,7 +46,7 @@
 ### 3. Examples and Few-Shot Learning
 - Provide examples of desired output
 - Include diverse, high-quality examples
-- Exam guide says **2–4** targeted examples for ambiguous scenarios; current platform docs say **3–5** for best results — see `D4_PROMPTING_AND_STRUCTURED_OUTPUT.md` for the tracked discrepancy. Don't cite a wider unsourced range.
+- Exam guide says **2–4** targeted examples for ambiguous scenarios; current platform docs say **3–5** for best results — see `../domains/D4_PROMPTING_AND_STRUCTURED_OUTPUT.md` for the tracked discrepancy. Don't cite a wider unsourced range.
 - Shows patterns Claude should follow
 
 ### 4. XML Structuring

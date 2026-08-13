@@ -135,15 +135,5 @@ Remember the real exam reports a **scaled score 100–1,000 with a 720 cut**, no
 ## After the exam
 
 1. Re-read the domain guide sections the report flags
-2. Work the relevant preparation exercise from `00_STUDY_PLAN.md`
+2. Work the relevant preparation exercise from `../reference/00_STUDY_PLAN.md`
 3. Re-take Form A after a few days — the session will reshuffle options, so position memory won't help you
-
-## Known limitation of Form A — length-biased distractors
-
-An audit of Form A found a real, measurable flaw: **correct answers run about 32% longer than incorrect ones on average**, and roughly two-thirds of the 60 items (40/60) have a correct answer that's notably longer than its distractors. Shuffling option order (which the launch prompt does) defeats *position*-based pattern matching, but does nothing for *length*-based matching — the correct answer's text is still the longest text, whichever letter it lands under.
-
-Practical implications:
-
-- **A high score on Form A may partly reflect test-taking pattern recognition, not domain knowledge.** Don't treat a strong Form A result as proof you're exam-ready on its own — cross-check against a cold read of the domain guides and the 12 official sample questions in `00_OFFICIAL_EXAM_BLUEPRINT.md` §9, which don't have this bias.
-- **The real exam is not guaranteed to have this bias** — Form A's distractors were written by an LLM, not by Anthropic's exam writers, so this is a property of this practice form specifically, not a technique to rely on for the real thing.
-- **If you're generating a new form (Form B, C, ...) for this project**, explicitly instruct the generator to write distractors matched in length and specificity to the correct answer, and verify afterward (compare character length of the correct option against the average of the incorrect ones per item — flag anything over ~15% longer).

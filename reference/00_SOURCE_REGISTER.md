@@ -57,7 +57,7 @@ Honest accounting of what has been verified against official sources and what ha
 Ordered by exam weight. Every domain guide is now fully sourced with no `[Needs verification]` markers.
 
 ### Domain 1 — Agentic Architecture (27%) — ✅ **CLOSED**
-All primary sources fetched and read; `D1_AGENTIC_ARCHITECTURE.md` has no remaining `[Needs verification]` markers.
+All primary sources fetched and read; `../domains/D1_AGENTIC_ARCHITECTURE.md` has no remaining `[Needs verification]` markers.
 
 Optional depth, not required by the blueprint:
 - Claude Code shell-command hooks reference — https://code.claude.com/docs/en/hooks *(the SDK hooks page covers the callback API; this covers the settings-file form)*
@@ -65,7 +65,7 @@ Optional depth, not required by the blueprint:
 - Python / TypeScript SDK type references — https://code.claude.com/docs/en/agent-sdk/python, `/typescript`
 
 ### Domain 2 — Tool Design & MCP (18%) — ✅ **CLOSED**
-All primary sources fetched and read; `D2_TOOL_DESIGN_AND_MCP.md` has no remaining `[Needs verification]` markers.
+All primary sources fetched and read; `../domains/D2_TOOL_DESIGN_AND_MCP.md` has no remaining `[Needs verification]` markers.
 
 Optional depth, not required by the blueprint:
 - MCP connector (API-side) — https://platform.claude.com/docs/en/agents-and-tools/mcp-connector
@@ -75,7 +75,7 @@ Optional depth, not required by the blueprint:
 - MCP spec: Resources and Prompts pages
 
 ### Domain 3 — Claude Code Config (20%) — ✅ **CLOSED**
-All primary sources fetched and read; `D3_CLAUDE_CODE_CONFIG.md` has no remaining `[Needs verification]` markers.
+All primary sources fetched and read; `../domains/D3_CLAUDE_CODE_CONFIG.md` has no remaining `[Needs verification]` markers.
 
 Optional depth, not required by the blueprint:
 - Headless mode — https://code.claude.com/docs/en/headless
@@ -83,7 +83,7 @@ Optional depth, not required by the blueprint:
 - Commands reference (built-in commands) — https://code.claude.com/docs/en/commands
 
 ### Domain 4 — Prompting & Structured Output (20%) — ✅ **CLOSED**
-All primary sources fetched and read; `D4_PROMPTING_AND_STRUCTURED_OUTPUT.md` has no remaining `[Needs verification]` markers.
+All primary sources fetched and read; `../domains/D4_PROMPTING_AND_STRUCTURED_OUTPUT.md` has no remaining `[Needs verification]` markers.
 
 Optional depth, not required by the blueprint:
 - Handle tool calls — https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls
@@ -91,7 +91,7 @@ Optional depth, not required by the blueprint:
 - Agent SDK structured outputs — https://code.claude.com/docs/en/agent-sdk/structured-outputs
 
 ### Domain 5 — Context & Reliability (15%) — ✅ **CLOSED**
-All primary sources fetched and read; `D5_CONTEXT_AND_RELIABILITY.md` has no remaining `[Needs verification]` markers.
+All primary sources fetched and read; `../domains/D5_CONTEXT_AND_RELIABILITY.md` has no remaining `[Needs verification]` markers.
 
 Optional depth, not required by the blueprint:
 - Effective harnesses for long-running agents — https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents
@@ -106,14 +106,14 @@ These were written in the project's first iteration against an **incorrect** und
 
 | File | Verdict |
 |---|---|
-| `00_EXAM_STUDY_GUIDE_INDEX.md` | Superseded by `00_OFFICIAL_EXAM_BLUEPRINT.md`. Domain list was wrong. |
-| `01_CLAUDE_MODELS_AND_CAPABILITIES.md` | Mostly out of scope (model comparison / benchmarking / pricing). Facts are accurate per the models doc, but not tested. |
-| `02_PROMPT_ENGINEERING_FUNDAMENTALS.md` | Largely **unsourced recall**. Generic prompting advice, not the exam's judgement-under-tradeoffs framing. Rewrite as `D4_`. |
-| `03_TOOL_USE_AND_AGENTS.md` | Partly sourced from the tool-use overview; missing all MCP and Agent SDK content, which is where the exam actually lives. Rewrite as `D1_`/`D2_`. |
-| `04_CONTEXT_MANAGEMENT_AND_CACHING.md` | Context section is usable; **the entire caching half is out of scope**. |
-| `05_API_FUNDAMENTALS.md` | Streaming, vision, rate limits, pricing all out of scope. Only `tool_use`/`tool_choice`/`stop_reason`/batch survive. |
+| `../archive/00_EXAM_STUDY_GUIDE_INDEX.md` | Superseded by `00_OFFICIAL_EXAM_BLUEPRINT.md`. Domain list was wrong. |
+| `../archive/01_CLAUDE_MODELS_AND_CAPABILITIES.md` | Mostly out of scope (model comparison / benchmarking / pricing). Facts are accurate per the models doc, but not tested. |
+| `../archive/02_PROMPT_ENGINEERING_FUNDAMENTALS.md` | Largely **unsourced recall**. Generic prompting advice, not the exam's judgement-under-tradeoffs framing. Rewrite as `D4_`. |
+| `../archive/03_TOOL_USE_AND_AGENTS.md` | Partly sourced from the tool-use overview; missing all MCP and Agent SDK content, which is where the exam actually lives. Rewrite as `D1_`/`D2_`. |
+| `../archive/04_CONTEXT_MANAGEMENT_AND_CACHING.md` | Context section is usable; **the entire caching half is out of scope**. |
+| `../archive/05_API_FUNDAMENTALS.md` | Streaming, vision, rate limits, pricing all out of scope. Only `tool_use`/`tool_choice`/`stop_reason`/batch survive. |
 
-**Recommendation**: keep them for now, clearly marked, and delete once the `D1`–`D5` guides are complete.
+**Recommendation**: keep them for now, clearly marked, and delete once the `../domains/D1`–`D5` guides are complete.
 
 ---
 
@@ -126,7 +126,7 @@ These were written in the project's first iteration against an **incorrect** und
 3. **🔴 `allowed-tools` — restrict or pre-approve?** The most consequential conflict found so far.
    - **Exam guide, TS 3.2**: *"Configuring `allowed-tools` in skill frontmatter to **restrict tool access** during skill execution (e.g., limiting to file write operations to prevent destructive actions)."*
    - **Current docs**: `allowed-tools` **pre-approves** tools so Claude can use them without prompting. *"It does not restrict which tools are available: every tool remains callable."* The field that removes tools is **`disallowed-tools`**.
-   - **Exam strategy**: `allowed-tools` is the guide's intended answer for "which field constrains a skill's tools." The guide's appendix lists only `context: fork`, `allowed-tools`, and `argument-hint`, so `disallowed-tools` is unlikely to appear as a correct option. Detail in `D3_CLAUDE_CODE_CONFIG.md` §3.2.
+   - **Exam strategy**: `allowed-tools` is the guide's intended answer for "which field constrains a skill's tools." The guide's appendix lists only `context: fork`, `allowed-tools`, and `argument-hint`, so `disallowed-tools` is unlikely to appear as a correct option. Detail in `../domains/D3_CLAUDE_CODE_CONFIG.md` §3.2.
    - Verified at https://code.claude.com/docs/en/skills
 
 4. **Custom commands have merged into skills.** `.claude/commands/deploy.md` and `.claude/skills/deploy/SKILL.md` both produce `/deploy`; `.claude/commands/` keeps working and supports the same frontmatter; **skills take precedence on a name clash**; docs now recommend skills. The exam guide treats them as separate mechanisms, and Sample Question 4's answer (`.claude/commands/` for a shared `/review`) remains correct. Verified at https://code.claude.com/docs/en/skills
@@ -145,6 +145,6 @@ These were written in the project's first iteration against an **incorrect** und
 
 11. **Partner Network gating.** Pearson VUE states certification "is open to organizations in the Claude Partner Network." Confirm your eligibility path before paying.
 
-12. **Edit-tool fallback: Read+Write vs. add-context/replace_all.** The exam guide (blueprint line 190) says: *"When Edit fails on non-unique matches → Read + Write fallback."* Current Claude Code tool documentation instead instructs Claude to supply more surrounding context to make `old_string` unique, or set `replace_all: true` — Read+Write isn't the documented current mechanism. **Answer per the guide (Read + Write) on the exam.** Detail in `D2_TOOL_DESIGN_AND_MCP.md` §2.5.
+12. **Edit-tool fallback: Read+Write vs. add-context/replace_all.** The exam guide (blueprint line 190) says: *"When Edit fails on non-unique matches → Read + Write fallback."* Current Claude Code tool documentation instead instructs Claude to supply more surrounding context to make `old_string` unique, or set `replace_all: true` — Read+Write isn't the documented current mechanism. **Answer per the guide (Read + Write) on the exam.** Detail in `../domains/D2_TOOL_DESIGN_AND_MCP.md` §2.5.
 
 13. **Auto mode default rollout (post-dates the guide).** `auto` becomes the default permission mode for new sessions on Pro/Max/Team plans starting **August 14, 2026** — after the July 2026 exam guide was written. Also, as of v2.1.200, `default` mode is UI-labeled **"Manual"** (accepted as a config/flag alias). Neither is in the guide; low risk of appearing on the exam, but don't be thrown by a "Manual" mode reference. Verified at https://code.claude.com/docs/en/permission-modes.

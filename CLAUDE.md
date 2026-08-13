@@ -4,7 +4,7 @@
 
 Preparation for the **Claude Certified Architect – Foundations** exam, exam code **CCAR-F**, delivered by Pearson VUE for Anthropic. This is a general-purpose study kit — anyone preparing for CCAR-F can clone it and use it as-is.
 
-**Blueprint source of truth**: `00_OFFICIAL_EXAM_BLUEPRINT.md` in this folder, transcribed from the official Anthropic Exam Guide v1.0 (July 2026).
+**Blueprint source of truth**: `reference/00_OFFICIAL_EXAM_BLUEPRINT.md`, transcribed from the official Anthropic Exam Guide v1.0 (July 2026).
 
 > **Naming note**: earlier versions of this project called the exam "CCA-F". The official code is **CCAR-F**. `CCAO-F` is the Associate, `CCDV-F` the Developer, `CCAR-P` the Architect Professional. Don't confuse them.
 
@@ -41,12 +41,12 @@ Every factual claim in a response or a file must be:
 
 This project ships with no personal target date or organization details baked in — fill those in for yourself before you start:
 
-- **Set your own target date.** Work backward from it using `00_STUDY_PLAN.md` as a template (it's written as a 10-day plan; compress or stretch the day-by-day breakdown to fit your timeline).
+- **Set your own target date.** Work backward from it using `reference/00_STUDY_PLAN.md` as a template (it's written as a 10-day plan; compress or stretch the day-by-day breakdown to fit your timeline).
 - **Check your registration path.** Certification is delivered through the Claude Partner Network via Pearson VUE — confirm your organization's eligibility and which email you should register with before booking a slot.
 - **Keep personal logistics (target date, registration email, confirmation numbers) out of version control.** Use `CLAUDE.local.md` at the project root — Claude Code loads it automatically alongside this file, and it's gitignored by convention ([docs](https://code.claude.com/docs/en/memory#choose-where-to-put-claude-md-files)). `MY_LOGISTICS.md` and `CCAF_Certification_Portable_Context.md` are also gitignored for the same reason if you prefer separate files. That keeps this repo reusable for the next person who clones it.
 - **Generate your own practice exams — nothing pre-built ships in this repo.** Run `/generate-practice-exam [count] [domain]` to produce a form under `practice_exams/` (create it with `/generate-practice-exam 60 weighted` for a full 60-item Form A, matched to the official blueprint). Everything under `practice_exams/` is gitignored except the how-to guide, so each person's generated questions, keys, and results stay local and never get committed. Take one interactively with `/take-exam` (run it bare to pick from a list of everything you've generated) — see `practice_exams/PRACTICE_EXAM_HOW_TO_RUN.md` for details and the manual fallback.
 
-> ⚠️ **Exam-guide PDF URLs can go stale.** Always re-fetch the current one from the [certification page](https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification) rather than trusting a saved link — Anthropic states the guide is "subject to change without notice." Diff it against `00_OFFICIAL_EXAM_BLUEPRINT.md` before you rely on the blueprint.
+> ⚠️ **Exam-guide PDF URLs can go stale.** Always re-fetch the current one from the [certification page](https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification) rather than trusting a saved link — Anthropic states the guide is "subject to change without notice." Diff it against `reference/00_OFFICIAL_EXAM_BLUEPRINT.md` before you rely on the blueprint.
 
 Prioritise by weight regardless of your timeline: Domain 1 (27%) and the two 20% domains first, and complete the four hands-on preparation exercises in the guide — the exam tests practical judgement, and the exercises map directly onto the scenarios.
 
@@ -81,7 +81,7 @@ If a session drifts into these, say so and redirect.
 - **Claude Agent SDK** — agent definitions, agentic loops, `stop_reason` handling, hooks (PostToolUse, tool-call interception), subagent spawning via the Task tool, `allowedTools`
 - **MCP** — servers, tools, resources, `isError`, tool descriptions, tool distribution, `.mcp.json`, env var expansion
 - **Claude Code** — CLAUDE.md hierarchy, `.claude/rules/` with `paths:` frontmatter, `.claude/commands/`, `.claude/skills/` with `context: fork` / `allowed-tools` / `argument-hint`, plan mode, `/memory`, `/compact`, `--resume`, `fork_session`, Explore subagent
-- **Auto memory** (`MEMORY.md`, `~/.claude/projects/<project>/memory/`, `/memory` toggle) — real feature per [current docs](https://code.claude.com/docs/en/memory#auto-memory), but not named in `00_OFFICIAL_EXAM_BLUEPRINT.md`'s in-scope or out-of-scope lists. **[Needs verification]** against the latest exam guide before treating it as covered — see pre-exam checklist.
+- **Auto memory** (`MEMORY.md`, `~/.claude/projects/<project>/memory/`, `/memory` toggle) — real feature per [current docs](https://code.claude.com/docs/en/memory#auto-memory), but not named in `reference/00_OFFICIAL_EXAM_BLUEPRINT.md`'s in-scope or out-of-scope lists. **[Needs verification]** against the latest exam guide before treating it as covered — see pre-exam checklist.
 - **Claude Code CLI** — `-p`/`--print`, `--output-format json`, `--json-schema`
 - **Claude API** — `tool_use` with JSON schemas, `tool_choice` (`auto`/`any`/forced), `stop_reason`, `max_tokens`, system prompts
 - **Message Batches API** — 50% savings, 24h window, `custom_id`, no multi-turn tool calling
@@ -123,7 +123,7 @@ Third-party courses, Medium posts, and practice-test sites are **not** authorita
 
 ### When generating practice exam questions
 
-**IMPORTANT:** an audit of an earlier generated Form A found correct answers ran ~32% longer than distractors on average (see `practice_exams/PRACTICE_EXAM_HOW_TO_RUN.md` § Known limitation of Form A) — a pattern a candidate can exploit without knowing the material. Don't repeat it in any generated form (A, B, C, ...) or single question:
+**IMPORTANT:** distractors that are systematically shorter, vaguer, or otherwise textually distinct from the correct answer let a candidate pattern-match without knowing the material. Avoid this in every generated form (A, B, C, ...) and every single question:
 
 - **No length tell.** Correct option's character length must be within ~15% of the average distractor length. Check this per item after generating, not just on average across the form.
 - **No absolute-language tell.** Don't make "always"/"never"/"only"/"must" appear exclusively in wrong answers (or exclusively in the right one) — real exam distractors use the same register as the correct answer.
@@ -152,12 +152,13 @@ Say so plainly, point at the doc page that would settle it, and offer to fetch i
 |---|---|
 | `README.md` | Project overview for a first-time reader — exam facts, quick start, domain map, repo layout, sourcing philosophy |
 | `CLAUDE.md` | This file — project rules for Claude sessions |
-| `00_OFFICIAL_EXAM_BLUEPRINT.md` | **Authoritative** transcription of the official exam guide |
-| `00_SOURCE_REGISTER.md` | What has been fetched and verified, plus the tracked guide-vs-docs discrepancies |
-| `00_STUDY_PLAN.md` | Day-by-day plan to the 20 August target, judgement patterns, distractor types |
-| `D1_...md` – `D5_...md` | One file per domain, numbered to match `00_OFFICIAL_EXAM_BLUEPRINT.md` — see the domain weights table above for names/weights |
+| `reference/00_OFFICIAL_EXAM_BLUEPRINT.md` | **Authoritative** transcription of the official exam guide |
+| `reference/00_SOURCE_REGISTER.md` | What has been fetched and verified, plus the tracked guide-vs-docs discrepancies |
+| `reference/00_STUDY_PLAN.md` | Day-by-day plan to the 20 August target, judgement patterns, distractor types |
+| `domains/D1_...md` – `domains/D5_...md` | One file per domain, numbered to match `reference/00_OFFICIAL_EXAM_BLUEPRINT.md` — see the domain weights table above for names/weights |
+| `archive/` | **Superseded.** The project's first iteration (`00_EXAM_STUDY_GUIDE_INDEX.md`, `01_`–`05_` files), written against an incorrect blueprint. See `reference/00_SOURCE_REGISTER.md` for their status. |
 | `practice_exams/` | **Gitignored except the how-to guide.** Holds all generated practice exam content — nothing pre-built ships in the repo; each person generates their own forms locally via `/generate-practice-exam` and takes them there. See below and `practice_exams/PRACTICE_EXAM_HOW_TO_RUN.md`. |
-| `practice_exams/PRACTICE_EXAM_HOW_TO_RUN.md` | **Tracked** (the one file in `practice_exams/` not gitignored). Launch prompt for running a generated practice exam interactively, one question at a time, plus notes on a known distractor-length bias to watch for in self-generated forms. |
+| `practice_exams/PRACTICE_EXAM_HOW_TO_RUN.md` | **Tracked** (the one file in `practice_exams/` not gitignored). Launch prompt for running a generated practice exam interactively, one question at a time, plus score interpretation guidance. |
 | `practice_exams/PRACTICE_EXAM_<FORM>/PRACTICE_EXAM_<FORM>_QUESTIONS.md` | **Gitignored.** Generated via `/generate-practice-exam [count] [domain]` into its own per-form subdirectory; letter auto-assigned (A, B, C, ...). Not real exam content — self-generated and sourced against the domain guides. |
 | `practice_exams/PRACTICE_EXAM_<FORM>/PRACTICE_EXAM_<FORM>_KEY.md` | **Gitignored.** Answer key for the matching form, with per-distractor rationale. Don't open until after attempting the exam. |
 | `practice_exams/PRACTICE_EXAM_<FORM>/PRACTICE_EXAM_<FORM>_RESULTS.md` | **Gitignored.** Your own graded run of a form — personal scores, never shared. |
@@ -166,11 +167,9 @@ Say so plainly, point at the doc page that would settle it, and offer to fetch i
 | `.claude/commands/commit.md` | Slash command `/commit [message]` — stages, runs pre-commit checks (secrets, gitignored personal files, unsourced claims, file map sync), and commits with a Conventional-Commits-style message |
 | `.claude/commands/push.md` | Slash command `/push [branch]` — runs pre-push checks (clean tree, no secrets, no personal files, not diverged from remote) and pushes to the current or specified branch. Never force-pushes without explicit in-conversation request. |
 
-`00_EXAM_STUDY_GUIDE_INDEX.md` and the files prefixed `01_`–`05_` are the project's first iteration, written against an incorrect blueprint, and are superseded. See `00_SOURCE_REGISTER.md` for their status.
-
 ## Pre-exam checklist
 
-- [ ] Re-download the exam guide and diff it against `00_OFFICIAL_EXAM_BLUEPRINT.md`
+- [ ] Re-download the exam guide and diff it against `reference/00_OFFICIAL_EXAM_BLUEPRINT.md`
 - [ ] Confirm Claude Partner Network access / registration path for your organization
 - [ ] Complete all four preparation exercises in the guide hands-on
 - [ ] Self-test on all six scenarios, including a full run of a generated 60-item Form A (`practice_exams/PRACTICE_EXAM_A/PRACTICE_EXAM_A_QUESTIONS.md` — generate it first with `/generate-practice-exam 60 weighted` if it doesn't exist yet, then run `/take-exam`)
@@ -181,5 +180,5 @@ Say so plainly, point at the doc page that would settle it, and offer to fetch i
 
 ---
 
-**Last updated**: 2026-08-13 (added `README.md` as the project's front door; File map now lists it and correctly includes `00_EXAM_STUDY_GUIDE_INDEX.md` among the superseded first-iteration files)
+**Last updated**: 2026-08-13 (moved root content files into `reference/`, `domains/`, and `archive/` subdirectories; File map and all cross-references updated to match; `README.md`, `CLAUDE.md`, `.gitignore`, and `.claude/` stay at project root)
 **Blueprint version tracked**: Exam Guide v1.0, effective July 2026

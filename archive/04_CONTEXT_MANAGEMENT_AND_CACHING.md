@@ -10,8 +10,8 @@
 > - Parts of this file cover topics that are **explicitly out of scope** for the exam.
 > - Parts of this file are **unsourced recall**, not verified documentation.
 >
-> **Use instead**: `00_OFFICIAL_EXAM_BLUEPRINT.md` and the `D1_`–`D5_` domain guides.
-> See `00_SOURCE_REGISTER.md` for the per-file verdict.
+> **Use instead**: `../reference/00_OFFICIAL_EXAM_BLUEPRINT.md` and the `../domains/D1_`–`D5_` domain guides.
+> See `../reference/00_SOURCE_REGISTER.md` for the per-file verdict.
 
 ---
 
@@ -207,7 +207,7 @@ Pre-load cache before users arrive:
 - Summarizes earlier conversation, preserving it beyond the context window
 - **Not automatic** — must be explicitly configured via `context_management.edits` with `compact_20260112` plus the `anthropic-beta: compact-2026-01-12` header; default token trigger is 150,000 (minimum configurable is 50,000)
 - **Not the same feature as Claude Code's `/compact` slash command** (that's a separate, client-side mechanism covered under D5 TS 5.4) — don't conflate the two
-- See `D5_CONTEXT_AND_RELIABILITY.md` for the fully-sourced version of this section
+- See `../domains/D5_CONTEXT_AND_RELIABILITY.md` for the fully-sourced version of this section
 
 ## Context Editing
 
@@ -219,7 +219,7 @@ Remove specific content from context:
 
 ## Token Counting
 
-> ⚠️ **Out of scope** — "token counting algorithms or tokenization specifics" is explicitly excluded per `00_OFFICIAL_EXAM_BLUEPRINT.md` §7. Kept below for background only; do not study for the exam.
+> ⚠️ **Out of scope** — "token counting algorithms or tokenization specifics" is explicitly excluded per `../reference/00_OFFICIAL_EXAM_BLUEPRINT.md` §7. Kept below for background only; do not study for the exam.
 
 ### Purpose
 - Estimate tokens before sending

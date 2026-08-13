@@ -47,7 +47,7 @@ Let `$QUESTIONS` and `$KEY` be the resolved exam's `practice_exams/PRACTICE_EXAM
    b. **BREAKDOWN table**: if the exam spans multiple domains, a domain breakdown (domain, items, correct, %, band) per the key's own scoring-bands table. If it's a single-domain form, a task-statement coverage table instead, per the key's own coverage table. Use whichever the key actually provides — don't invent one it doesn't have.
    c. **ITEM-BY-ITEM table**: question number, domain/task-statement, the user's answer, correct answer, ✅/❌.
    d. For **every** incorrect item: what the correct option does that theirs doesn't, and which judgement pattern or task statement it tests — written as feedback, not a quotation of the key.
-   e. **WEAKEST AREAS**: the task statement(s) missed most, with which domain guide section(s) (`D1_...md`–`D5_...md`) to re-read.
+   e. **WEAKEST AREAS**: the task statement(s) missed most, with which domain guide section(s) (`domains/D1_...md`–`domains/D5_...md`) to re-read.
    f. **PATTERN ANALYSIS**: whether the wrong answers cluster into a recognisable habit (e.g. trusting prompt-based enforcement over deterministic enforcement, reaching for a bigger context window, choosing over-engineered fixes) — only report a pattern if it's visible across 2+ misses; don't force one out of a single miss.
 8. Timing: note the start time. Target is 2 minutes per item (`$N × 2` minutes total). Report total elapsed time at the end. Don't interrupt about time unless asked with "STATUS".
 

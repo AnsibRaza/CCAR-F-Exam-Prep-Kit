@@ -10,8 +10,8 @@ A sourced, self-verifying study kit for the **Claude Certified Architect – Fou
 
 **Is:**
 - Five domain guides (`D1`–`D5`) covering the official exam blueprint, each claim tagged `[Verified: url]`, `[Inferred]`, or `[Needs verification]`
-- A transcription of the official exam guide ([00_OFFICIAL_EXAM_BLUEPRINT.md](00_OFFICIAL_EXAM_BLUEPRINT.md)) kept as the single source of truth
-- An honesty ledger ([00_SOURCE_REGISTER.md](00_SOURCE_REGISTER.md)) of what's been checked against live docs, including tracked discrepancies between the guide and current product behavior
+- A transcription of the official exam guide ([reference/00_OFFICIAL_EXAM_BLUEPRINT.md](reference/00_OFFICIAL_EXAM_BLUEPRINT.md)) kept as the single source of truth
+- An honesty ledger ([reference/00_SOURCE_REGISTER.md](reference/00_SOURCE_REGISTER.md)) of what's been checked against live docs, including tracked discrepancies between the guide and current product behavior
 - Claude Code slash commands to generate a custom-sized practice exam and sit it interactively under proctoring-style rules
 
 **Isn't:**
@@ -36,22 +36,16 @@ A sourced, self-verifying study kit for the **Claude Certified Architect – Fou
 | Delivery | Pearson VUE, online proctored or test center |
 | Retakes | 14 / 30 / 90 day waits; max 4 per rolling 12 months |
 
-Full detail, all six scenarios, and the 12 official sample questions live in [00_OFFICIAL_EXAM_BLUEPRINT.md](00_OFFICIAL_EXAM_BLUEPRINT.md).
+Full detail, all six scenarios, and the 12 official sample questions live in [reference/00_OFFICIAL_EXAM_BLUEPRINT.md](reference/00_OFFICIAL_EXAM_BLUEPRINT.md).
 
 ---
 
 ## Quick start
 
-```bash
-git init
-```
-
-*(Only if you want version control — this folder isn't a git repo by default. Skip if you're just reading the files.)*
-
 1. **Set your own logistics.** Create `CLAUDE.local.md` (or `MY_LOGISTICS.md`) at the project root for your target exam date and registration email — both are gitignored and loaded automatically by Claude Code alongside [CLAUDE.md](CLAUDE.md).
 2. **Confirm your registration path.** Certification is delivered via the Claude Partner Network through Pearson VUE — check your organization's eligibility before booking a slot.
-3. **Re-download the exam guide** from the [certification page](https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification) and diff it against [00_OFFICIAL_EXAM_BLUEPRINT.md](00_OFFICIAL_EXAM_BLUEPRINT.md) — Anthropic states it's "subject to change without notice."
-4. **Read the blueprint end to end**, then work through the domain guides in weight order (see [Domain map](#domain-map) below) using [00_STUDY_PLAN.md](00_STUDY_PLAN.md) as a day-by-day template.
+3. **Re-download the exam guide** from the [certification page](https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification) and diff it against [reference/00_OFFICIAL_EXAM_BLUEPRINT.md](reference/00_OFFICIAL_EXAM_BLUEPRINT.md) — Anthropic states it's "subject to change without notice."
+4. **Read the blueprint end to end**, then work through the domain guides in weight order (see [Domain map](#domain-map) below) using [reference/00_STUDY_PLAN.md](reference/00_STUDY_PLAN.md) as a day-by-day template.
 5. **Generate a practice exam:**
    ```bash
    /generate-practice-exam 60 weighted
@@ -69,11 +63,11 @@ Study time should track exam weight — Domain 1 alone is more than a quarter of
 
 | # | Domain | Weight | Guide |
 |---|---|---|---|
-| 1 | Agentic Architecture & Orchestration | **27%** | [D1_AGENTIC_ARCHITECTURE.md](D1_AGENTIC_ARCHITECTURE.md) |
-| 3 | Claude Code Configuration & Workflows | 20% | [D3_CLAUDE_CODE_CONFIG.md](D3_CLAUDE_CODE_CONFIG.md) |
-| 4 | Prompt Engineering & Structured Output | 20% | [D4_PROMPTING_AND_STRUCTURED_OUTPUT.md](D4_PROMPTING_AND_STRUCTURED_OUTPUT.md) |
-| 2 | Tool Design & MCP Integration | 18% | [D2_TOOL_DESIGN_AND_MCP.md](D2_TOOL_DESIGN_AND_MCP.md) |
-| 5 | Context Management & Reliability | 15% | [D5_CONTEXT_AND_RELIABILITY.md](D5_CONTEXT_AND_RELIABILITY.md) |
+| 1 | Agentic Architecture & Orchestration | **27%** | [domains/D1_AGENTIC_ARCHITECTURE.md](domains/D1_AGENTIC_ARCHITECTURE.md) |
+| 3 | Claude Code Configuration & Workflows | 20% | [domains/D3_CLAUDE_CODE_CONFIG.md](domains/D3_CLAUDE_CODE_CONFIG.md) |
+| 4 | Prompt Engineering & Structured Output | 20% | [domains/D4_PROMPTING_AND_STRUCTURED_OUTPUT.md](domains/D4_PROMPTING_AND_STRUCTURED_OUTPUT.md) |
+| 2 | Tool Design & MCP Integration | 18% | [domains/D2_TOOL_DESIGN_AND_MCP.md](domains/D2_TOOL_DESIGN_AND_MCP.md) |
+| 5 | Context Management & Reliability | 15% | [domains/D5_CONTEXT_AND_RELIABILITY.md](domains/D5_CONTEXT_AND_RELIABILITY.md) |
 
 Each guide ends with cross-cutting judgement patterns and a self-test. The exam tests **architectural judgement under tradeoffs**, not API trivia — recurring patterns worth internalizing:
 
@@ -96,35 +90,36 @@ Nothing pre-built ships in this repo — `practice_exams/` is gitignored except 
 
 See [practice_exams/PRACTICE_EXAM_HOW_TO_RUN.md](practice_exams/PRACTICE_EXAM_HOW_TO_RUN.md) for the manual launch prompt and score interpretation.
 
-> **Known limitation:** an audit of an earlier generated form found its correct answers ran ~32% longer than distractors on average — a pattern a candidate could exploit without knowing the material. Newer generations are instructed to avoid this and are checked per-item; see the how-to guide for details before trusting a high score at face value.
-
 ---
 
 ## Repository layout
 
 ```
 CLAUDE.md                          Project rules for Claude Code sessions
-00_OFFICIAL_EXAM_BLUEPRINT.md      Authoritative transcription of the exam guide
-00_SOURCE_REGISTER.md              What's verified, what isn't, tracked discrepancies
-00_STUDY_PLAN.md                   Day-by-day study plan template
-D1_AGENTIC_ARCHITECTURE.md         Domain 1 guide (27%)
-D2_TOOL_DESIGN_AND_MCP.md          Domain 2 guide (18%)
-D3_CLAUDE_CODE_CONFIG.md           Domain 3 guide (20%)
-D4_PROMPTING_AND_STRUCTURED_OUTPUT.md  Domain 4 guide (20%)
-D5_CONTEXT_AND_RELIABILITY.md      Domain 5 guide (15%)
+reference/
+  00_OFFICIAL_EXAM_BLUEPRINT.md    Authoritative transcription of the exam guide
+  00_SOURCE_REGISTER.md            What's verified, what isn't, tracked discrepancies
+  00_STUDY_PLAN.md                 Day-by-day study plan template
+domains/
+  D1_AGENTIC_ARCHITECTURE.md       Domain 1 guide (27%)
+  D2_TOOL_DESIGN_AND_MCP.md        Domain 2 guide (18%)
+  D3_CLAUDE_CODE_CONFIG.md         Domain 3 guide (20%)
+  D4_PROMPTING_AND_STRUCTURED_OUTPUT.md  Domain 4 guide (20%)
+  D5_CONTEXT_AND_RELIABILITY.md    Domain 5 guide (15%)
 practice_exams/                    Gitignored except the how-to guide; generated per person
-  PRACTICE_EXAM_HOW_TO_RUN.md      Tracked — launch prompt, scoring, known limitations
+  PRACTICE_EXAM_HOW_TO_RUN.md      Tracked — launch prompt and score interpretation
 .claude/commands/                  Slash commands (see below)
 
-00_EXAM_STUDY_GUIDE_INDEX.md       SUPERSEDED — written against an incorrect blueprint
-01_CLAUDE_MODELS_AND_CAPABILITIES.md   SUPERSEDED
-02_PROMPT_ENGINEERING_FUNDAMENTALS.md  SUPERSEDED
-03_TOOL_USE_AND_AGENTS.md              SUPERSEDED
-04_CONTEXT_MANAGEMENT_AND_CACHING.md   SUPERSEDED
-05_API_FUNDAMENTALS.md                 SUPERSEDED
+archive/                           SUPERSEDED — the project's first iteration
+  00_EXAM_STUDY_GUIDE_INDEX.md     Written against an incorrect blueprint
+  01_CLAUDE_MODELS_AND_CAPABILITIES.md
+  02_PROMPT_ENGINEERING_FUNDAMENTALS.md
+  03_TOOL_USE_AND_AGENTS.md
+  04_CONTEXT_MANAGEMENT_AND_CACHING.md
+  05_API_FUNDAMENTALS.md
 ```
 
-The `00_` index and `01_`–`05_` files are the project's first iteration, written before the real blueprint was retrieved — they cover some topics that are explicitly out of scope and contain unsourced recall. Each is banner-marked at the top; use the `D1`–`D5` guides instead. See [00_SOURCE_REGISTER.md](00_SOURCE_REGISTER.md) for the per-file verdict.
+The `archive/` files are the project's first iteration, written before the real blueprint was retrieved — they cover some topics that are explicitly out of scope and contain unsourced recall. Each is banner-marked at the top; use the `domains/D1`–`D5` guides instead. See [reference/00_SOURCE_REGISTER.md](reference/00_SOURCE_REGISTER.md) for the per-file verdict.
 
 ---
 
@@ -145,7 +140,7 @@ The project's prime directive: **correctness and currency over everything else.*
 
 In practice:
 - Every domain guide file marks each section `[Verified: <url>]`, `[Inferred]`, or `[Needs verification]`
-- [00_SOURCE_REGISTER.md](00_SOURCE_REGISTER.md) tracks what's been fetched and read in full, what's partially read, and known guide-vs-docs discrepancies
+- [reference/00_SOURCE_REGISTER.md](reference/00_SOURCE_REGISTER.md) tracks what's been fetched and read in full, what's partially read, and known guide-vs-docs discrepancies
 - Third-party courses, blog posts, and practice-test sites are never treated as authoritative
 
 Authoritative sources, in order of authority: the [official exam guide PDF](https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification) → the certification page → [Claude Code docs](https://code.claude.com/docs/en/overview) → [Claude Platform docs](https://platform.claude.com/docs) → [Agent SDK docs](https://code.claude.com/docs/en/agent-sdk/overview) → [MCP spec](https://modelcontextprotocol.io) → [Pearson VUE program page](https://www.pearsonvue.com/us/en/anthropic.html) → [Anthropic Engineering blog](https://www.anthropic.com/engineering).
